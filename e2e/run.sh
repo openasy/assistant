@@ -13,7 +13,7 @@ trap cleanup EXIT
 docker network create e2e-assistant >/dev/null
 openssl rand -hex 32 > "$D/kek"
 chmod 644 "$D/kek"
-docker run -d --name e2e-assistant-stubs --network e2e-assistant -v "$HERE:/src:ro" -w /src node:26.12.0-trixie-slim node e2e/stubs.ts >/dev/null
+docker run -d --name e2e-assistant-stubs --network e2e-assistant -v "$HERE:/src:ro" -w /src node:26.15-trixie-slim node e2e/stubs.ts >/dev/null
 docker run -d --name e2e-assistant --network e2e-assistant -p "127.0.0.1:$PORT:8080" -e ASSISTANT_PUBLIC_URL="http://localhost:$PORT" \
   --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true \
   -v "$D/kek:/run/secrets/openasy-kek:ro" "$IMAGE" >/dev/null
