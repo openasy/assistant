@@ -124,6 +124,8 @@ Each person then connects their own tokens under **Sources** and asks under **As
 | `PORT` | `8080` | HTTP port |
 | `ASSISTANT_PUBLIC_URL` | `http://localhost:8080` | The address people open, with `https://` behind your TLS proxy |
 | `OPENASY_PRODUCTS` | | The install's other OpenAsy products: the switcher, and where sources are read until set |
+| `OPENASY_BACKUP_DIR` | `backups/` next to the database | Where the encrypted copies of the database go, one a day and one before each upgrade. Better on another disk; [how to restore one](https://github.com/openasy/auth#backups) |
+| `OPENASY_BACKUP_KEEP` | `7,4,12` | How many daily, weekly and monthly copies to keep, or `off` |
 | `ASSISTANT_RETENTION_DAYS` | `30` | How long conversations are kept until an admin sets it, 1 to 400 |
 | `ASSISTANT_MODEL_TIMEOUT_SECONDS` | `120` | The longest one model turn may take, 5 to 600 |
 | `ASSISTANT_SECRETS_KEY_FILE` | `/run/secrets/openasy-kek` | 32-byte key-encryption key; without it no token or model key can be kept |
